@@ -1,0 +1,10 @@
+node_modules/**
+src/**
+*.ts
+test_*.py
+doc.py
+tsconfig.json
+.ruff_cache/**
+.git/**
+.gitignore
+package-lock.json

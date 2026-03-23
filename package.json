@@ -1,0 +1,40 @@
+{
+  "name": "jupytext-outline",
+  "displayName": "Jupytext Outline",
+  "description": "Displays markdown hierarchical tree in the Outline view for Jupytext py files",
+  "version": "0.0.1",
+  "publisher": "jupytext-outline",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "main": "./out/extension.js",
+  "files": [
+    "out/**/*",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "contributes": {},
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies",
+    "publish": "vsce publish --no-dependencies"
+  },
+  "vsce": {
+    "dependencies": false
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0",
+    "vsce": "^2.0.0"
+  }
+}
