@@ -36,7 +36,7 @@ The Outline view displays:
 
 This matches exactly what you'd see when opening a real `.md` file, with full expand/collapse functionality.
 
-### How The Outline Is Generated
+### How VS Code Uses It
 
 The extension uses VS Code's `DocumentSymbolProvider` API.
 
@@ -50,12 +50,28 @@ vscode.languages.registerDocumentSymbolProvider(
 )
 ```
 
-When VS Code wants to render the Outline view, it calls `provideDocumentSymbols(document, token)`.
-That method does three steps:
+When VS Code needs document symbols, it calls `provideDocumentSymbols(document, token)`.
+This extension then:
 
-1. Detect whether the file is a Jupytext file by checking for `# %%` in the first 2000 characters.
-2. Extract markdown headings from markdown cells.
-3. Return a hierarchical `vscode.DocumentSymbol[]` tree.
+1. Detects whether the file is a Jupytext file by checking for `# %%` in the first 2000 characters.
+2. Extracts markdown headings from markdown cells.
+3. Converts them into a hierarchical `vscode.DocumentSymbol[]` tree.
+4. Returns that tree to VS Code.
+
+Once VS Code has that symbol tree, it can reuse it across its own UI surfaces, including:
+
+- Outline view
+- Breadcrumbs
+- Symbol navigation features that consume document symbols
+
+The important contract is the `DocumentSymbol` shape:
+
+- `name`: what VS Code displays
+- `selectionRange`: the heading line itself
+- `range`: the whole section owned by that heading
+- `children`: nested subheadings
+
+Because the extension returns standard document symbols instead of custom data, the structure becomes part of VS Code's normal symbol ecosystem automatically.
 
 ### Regexes Used
 
@@ -110,11 +126,7 @@ Each node becomes a `new vscode.DocumentSymbol(...)` with:
 - A `selectionRange` on the heading line itself
 - Nested `children` for subheadings
 
-### How It Appears In Outline View
-
-The Outline view is driven directly by the `DocumentSymbol[]` returned from `provideDocumentSymbols(...)`.
-
-That means the data flow is:
+The data flow is:
 
 ```text
 Jupytext .py file
@@ -122,10 +134,8 @@ Jupytext .py file
   -> detect headings with regex
   -> convert headings into DocumentSymbol tree
   -> return DocumentSymbol[] from DocumentSymbolProvider
-  -> VS Code renders that tree in Outline view
+  -> VS Code renders that tree in Outline, Breadcrumbs, and related symbol UI
 ```
-
-Because the provider returns nested `DocumentSymbol` objects, VS Code shows them as expandable/collapsible items in the Outline panel.
 
 ### Key Design Decisions
 
@@ -133,19 +143,6 @@ Because the provider returns nested `DocumentSymbol` objects, VS Code shows them
 - **Unified hierarchy**: All headers across all markdown cells are treated as one document
 - **Matches markdown behavior**: Outline is identical to what VS Code shows for `.md` files
 - **Expand/collapse**: Each header is initialized with `children = []` to enable the tree structure
-
-## Workflow
-
-1. User opens a `.py` file in VS Code
-2. Extension activates (triggered by `onLanguage:python`)
-3. Extension checks if file contains `# %%` markers
-4. If Jupytext file:
-   - Parse markdown cells using the markdown-cell regex
-   - Extract only markdown headings using the heading regex
-   - For each heading, calculate its range (line to next heading)
-   - Build hierarchical `DocumentSymbol` tree
-   - Return `DocumentSymbol[]` to VS Code Outline view
-5. If not Jupytext: return `undefined` (Python default outline shown)
 
 ## Installation
 
