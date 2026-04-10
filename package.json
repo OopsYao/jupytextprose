@@ -20,7 +20,17 @@
     "LICENSE",
     "package.json"
   ],
-  "contributes": {},
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "markdown.jupytext.injection",
+        "path": "./syntaxes/jupytext-markdown.tmLanguage.json",
+        "injectTo": [
+          "source.python"
+        ]
+      }
+    ]
+  },
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",

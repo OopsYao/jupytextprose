@@ -123,10 +123,21 @@ Each node becomes a `new vscode.DocumentSymbol(...)` with:
 
 - `vscode.SymbolKind.String`
 - A `range` covering the whole section
-- A `selectionRange` on the heading line itself
+- `selectionRange` on the heading line itself
 - Nested `children` for subheadings
 
-The data flow is:
+### How Syntax Highlighting Works
+
+The extension uses VS Code's **TextMate Injection Grammar** API to "inject" markdown support into the standard Python highlighter.
+
+1.  **Start of Block**: It identifies the beginning of a markdown cell using markers like `# %% [markdown]` or `# %% markdown`.
+2.  **Multiline Continuation (`while` pattern)**: It maintains this block as long as subsequent lines start with a comment `#` (but not another cell marker `# %%`). This ensures the entire multi-line markdown cell is treated as a single cohesive unit.
+3.  **Scoped Content**: For each line within the block, the leading `#` and optional trailing space are scoped as a Python comment, while the remaining content is assigned the `text.html.markdown` scope.
+4.  **Delegates to Markdown Grammar**: VS Code's built-in Markdown highlighter then takes over for those specific regions, rendering headers, bold text, and lists correctly within the Python comments.
+
+This mechanism ensures that Markdown features like bold, italics, links, and especially headers are correctly colored within the Python file's comments without interfering with normal Python syntax highlighting.
+
+### Regexes Used
 
 ```text
 Jupytext .py file

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "markdown.jupytext.injection",
+  "injectionSelector": "L:source.python",
+  "patterns": [
+    {
+      "name": "meta.embedded.block.markdown.jupytext",
+      "begin": "^(#\\s*%%\\s*(?:\\[markdown\\]|markdown))\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "comment.line.percentage.python"
+        }
+      },
+      "while": "^\\s*(#)(?!\\s*%%)\\s?",
+      "whileCaptures": {
+        "1": {
+          "name": "comment.line.number-sign.python"
+        }
+      },
+      "contentName": "text.html.markdown",
+      "patterns": [
+        {
+          "include": "text.html.markdown"
+        }
+      ]
+    }
+  ]
+}
