@@ -2,7 +2,7 @@
   "name": "jupytextprose",
   "displayName": "Jupytext Prose",
   "description": "Syntax highlighting and outline navigation for Jupytext markdown cells in Python files",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "publisher": "jupytextprose",
   "engines": {
     "vscode": "^1.75.0"
