@@ -91,13 +91,13 @@ function collectAllHeaders(document: vscode.TextDocument): HeaderInfo[] {
         };
     });
 
-    console.log('[Jupytext Outline] Found headers:', JSON.stringify(headersWithRanges));
+    console.log('[Jupytext Prose] Found headers:', JSON.stringify(headersWithRanges));
     return headersWithRanges;
 }
 
 function buildSymbolHierarchy(document: vscode.TextDocument, headers: HeaderInfo[]): vscode.DocumentSymbol[] {
     if (headers.length === 0) {
-        console.log('[Jupytext Outline] No headers found');
+        console.log('[Jupytext Prose] No headers found');
         return [];
     }
 
@@ -116,7 +116,7 @@ function buildSymbolHierarchy(document: vscode.TextDocument, headers: HeaderInfo
         );
         symbol.children = [];
 
-        console.log(`[Jupytext Outline] Processing: ${'#'.repeat(header.level)} ${header.name} (level=${header.level}, stack.length=${stack.length})`);
+        console.log(`[Jupytext Prose] Processing: ${'#'.repeat(header.level)} ${header.name} (level=${header.level}, stack.length=${stack.length})`);
 
         while (stack.length > 0 && stack[stack.length - 1].level >= header.level) {
             stack.pop();
@@ -124,21 +124,21 @@ function buildSymbolHierarchy(document: vscode.TextDocument, headers: HeaderInfo
 
         if (stack.length === 0) {
             rootSymbols.push(symbol);
-            console.log(`[Jupytext Outline] Added as root: ${header.name}`);
+            console.log(`[Jupytext Prose] Added as root: ${header.name}`);
         } else {
             const parent = stack[stack.length - 1].symbol;
             parent.children.push(symbol);
-            console.log(`[Jupytext Outline] Added as child of: ${parent.name}, children count: ${parent.children.length}`);
+            console.log(`[Jupytext Prose] Added as child of: ${parent.name}, children count: ${parent.children.length}`);
         }
 
         stack.push({ level: header.level, symbol });
     }
 
-    console.log('[Jupytext Outline] Root symbols:', rootSymbols.length);
+    console.log('[Jupytext Prose] Root symbols:', rootSymbols.length);
     for (const root of rootSymbols) {
-        console.log(`[Jupytext Outline] Root: ${root.name}, children: ${root.children.length}`);
+        console.log(`[Jupytext Prose] Root: ${root.name}, children: ${root.children.length}`);
         for (const child of root.children) {
-            console.log(`[Jupytext Outline]   Child: ${child.name}, children: ${child.children.length}`);
+            console.log(`[Jupytext Prose]   Child: ${child.name}, children: ${child.children.length}`);
         }
     }
 
@@ -146,28 +146,28 @@ function buildSymbolHierarchy(document: vscode.TextDocument, headers: HeaderInfo
 }
 
 export function activate(context: vscode.ExtensionContext) {
-    console.log('[Jupytext Outline] Extension activating...');
+    console.log('[Jupytext Prose] Extension activating...');
 
     const provider: vscode.DocumentSymbolProvider = {
         provideDocumentSymbols(document: vscode.TextDocument, token: vscode.CancellationToken): vscode.ProviderResult<vscode.DocumentSymbol[]> {
-            console.log('[Jupytext Outline] provideDocumentSymbols called for:', document.fileName);
+            console.log('[Jupytext Prose] provideDocumentSymbols called for:', document.fileName);
 
             if (!isJupytextFile(document)) {
-                console.log('[Jupytext Outline] Not a Jupytext file');
+                console.log('[Jupytext Prose] Not a Jupytext file');
                 return undefined;
             }
 
-            console.log('[Jupytext Outline] Detected as Jupytext file');
+            console.log('[Jupytext Prose] Detected as Jupytext file');
 
             const headers = collectAllHeaders(document);
 
             if (headers.length === 0) {
-                console.log('[Jupytext Outline] No markdown headers found');
+                console.log('[Jupytext Prose] No markdown headers found');
                 return undefined;
             }
 
             const symbols = buildSymbolHierarchy(document, headers);
-            console.log('[Jupytext Outline] Returning symbols:', symbols.length);
+            console.log('[Jupytext Prose] Returning symbols:', symbols.length);
             return symbols;
         }
     };
@@ -176,12 +176,12 @@ export function activate(context: vscode.ExtensionContext) {
         { scheme: 'file', language: 'python', pattern: '**/*.py' },
         provider,
         {
-            label: 'Jupytext Outline'
+            label: 'Jupytext Prose'
         }
     );
 
     context.subscriptions.push(disposable);
-    console.log('[Jupytext Outline] Extension activated');
+    console.log('[Jupytext Prose] Extension activated');
 }
 
 export function deactivate() {}

@@ -1,6 +1,6 @@
-# Jupytext Outline
+# Jupytext Prose
 
-A VS Code extension that displays markdown hierarchical tree in the Outline view for Jupytext `.py` files, instead of the default Python functions/classes.
+A VS Code extension that displays markdown hierarchical tree in the Outline view and provides syntax highlighting for Jupytext `.py` files.
 
 ## How It Works
 
@@ -46,7 +46,7 @@ When a Python file is opened, `activate()` registers a provider with:
 vscode.languages.registerDocumentSymbolProvider(
   { scheme: 'file', language: 'python', pattern: '**/*.py' },
   provider,
-  { label: 'Jupytext Outline' }
+  { label: 'Jupytext Prose' }
 )
 ```
 
@@ -159,7 +159,7 @@ Jupytext .py file
 
 ### From .vsix file
 ```bash
-code --install-extension jupytext-outline.vsix
+code --install-extension jupytextprose.vsix
 ```
 
 ### Development

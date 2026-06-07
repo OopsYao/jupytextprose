@@ -1,9 +1,9 @@
 {
-  "name": "jupytext-outline",
-  "displayName": "Jupytext Outline",
-  "description": "Displays markdown hierarchical tree in the Outline view for Jupytext py files",
+  "name": "jupytextprose",
+  "displayName": "Jupytext Prose",
+  "description": "Syntax highlighting and outline navigation for Jupytext markdown cells in Python files",
   "version": "0.0.1",
-  "publisher": "jupytext-outline",
+  "publisher": "jupytextprose",
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -23,8 +23,8 @@
   "contributes": {
     "grammars": [
       {
-        "scopeName": "markdown.jupytext.injection",
-        "path": "./syntaxes/jupytext-markdown.tmLanguage.json",
+        "scopeName": "markdown.jupytextprose.injection",
+        "path": "./syntaxes/jupytext.tmLanguage.json",
         "injectTo": [
           "source.python"
         ]
